@@ -72,3 +72,44 @@ function printBookInfo(bookIndex) {
 }
 
 printBookInfo(0);
+
+// Spread Operator (...) Example
+// You cannot spread an object into an array.
+// Incorrect: const arr = [...{ name: 'Alex' }]; // Error: Object is not iterable
+
+const bookAuthors = [...books[0].author, ...books[1].author];
+console.log(bookAuthors);
+//
+//
+function spreadWord(singleString) {
+  return console.log(...singleString);
+}
+spreadWord('I love studying JavaScript');
+
+//
+// SPREAD, becasue on Right side of = operator
+const arrSpread = [1, 2, ...[3, 4]];
+// REST, becasue on Left side of = operator
+const [a, b, ...others] = [1, 2, 3, 4, 5];
+const [mainKeyword, ...rest] = books[0].keywords;
+console.log(mainKeyword, ...rest);
+
+const add = function (...numbers) {
+  console.log(numbers);
+};
+
+add(1, 2, 3, 4, 5, 6);
+add(1, 3);
+add(22, 44, 55, 22, 5534, 3332435, 44);
+
+//And operator && and || or operator
+
+if (restaurant.orderPizza) {
+  restaurant.orderPizza('mushrooms', 'spinach');
+}
+// the same
+restaurant.orderPizza && restaurant.orderPizza('mushrooms', 'spinach');
+
+// Nulish coalescing operator ??
+// Nullish: null and undefined (not 0 or '')
+const guestCorrect = restaurant.numGuests ?? 10;
