@@ -113,3 +113,21 @@ restaurant.orderPizza && restaurant.orderPizza('mushrooms', 'spinach');
 // Nulish coalescing operator ??
 // Nullish: null and undefined (not 0 or '')
 const guestCorrect = restaurant.numGuests ?? 10;
+
+// 1. The OR Assignment (||=)
+// Logic: "Assign the value only if the variable is currently falsy."
+let pages = 0;
+pages ||= 100;
+console.log(pages); // 100
+
+// 2. The Nullish Assignment (??=)
+// Logic: "Assign the value only if the variable is null or undefined."
+let pages1 = 0;
+pages1 ??= 100;
+console.log(pages1); // 0
+
+// 3. The AND Assignment (&&=)
+// Logic: "Assign the value only if the variable is currently truthy."
+let title1 = 'Algorithms';
+title1 &&= 'ALGORITHMS (Upper Case)';
+console.log(title1); // "ALGORITHMS (Upper Case)"
